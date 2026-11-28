@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import { products } from "../data/products";
+---
+
+<section id="product">
+  <h2>Produk</h2>
+  <p>
+    Resmi terdaftar di BPOM & telah tersertifikasi HALAL. Terbuat dari bahan
+    herbal, produk ini bisa digunakan mulai dari balita hingga lansia serta ibu
+    hamil. Rasakan manfaatnya sekarang juga. Pesan sekarang dan mulai hidup
+    sehat!
+  </p>
+
+  <div class="grid">
+    {products.map((item) => (
+      <article>
+        <Image
+          src={item.image}
+          alt={item.name}
+          widths={[300, 600]}
+          sizes="(min-width: 48em) 33vw, 70vw"
+          class="photo"
+        />
+        <h3>{item.name}</h3>
+        <a
+          class="buy"
+          href="https://wa.link/ne9y51"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Beli Produk Ini
+          <span class="sr-only">: {item.name}</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 4rem 1.5rem 3rem;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+  }
+
+  p {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .photo {
+    width: 100%;
+    max-width: 16rem;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .buy {
+    padding: 15px;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-white);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .buy:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 48em) {
+    h2 {
+      font-size: 2.5rem;
+    }
+
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

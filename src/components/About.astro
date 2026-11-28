@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import { team } from "../data/team";
+---
+
+<section id="about">
+  <h2>Tentang Kami</h2>
+  <p>
+    Kami adalah depo dan reseller resmi Minyak Sanga Sanga yang menyediakan
+    produk herbal berkualitas untuk konsumen, toko, reseller, dan praktisi
+    terapi di seluruh Indonesia. Produk terjamin 100% asli, resmi, bersertifikat
+    Halal MUI & terdaftar BPOM.
+  </p>
+
+  <div class="team">
+    {team.map((person) => (
+      <figure>
+        <Image
+          src={person.image}
+          alt={person.name}
+          widths={[300, 600, 900]}
+          sizes="(min-width: 48em) 33vw, 70vw"
+          class="photo"
+        />
+        <figcaption>
+          <strong>{person.name}</strong>
+          <br />
+          {person.role}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 6rem 1.5rem 3rem;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+  }
+
+  p {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  .team {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .photo {
+    width: 100%;
+    max-width: 14rem;
+    aspect-ratio: 7 / 8;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  @media (min-width: 48em) {
+    h2 {
+      font-size: 2.5rem;
+    }
+
+    .team {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .photo {
+      max-width: 22rem;
+    }
+  }
+</style>

@@ -1,0 +1,238 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/images/brand/logo.webp";
+---
+
+<header>
+  <nav aria-label="Navigasi utama">
+    <a href="#home" class="brand">
+      <Image src={logo} alt="Sanga Sanga" width={50} height={50} />
+      <span>Sanga Sanga Store Mandalika</span>
+    </a>
+
+    <button
+      id="menu-toggle"
+      class="toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu"
+      aria-label="Buka atau tutup menu"
+    >
+      <svg
+        class="icon-menu"
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+      <svg
+        class="icon-close"
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <div id="menu" class="menu">
+      <ul>
+        <li>
+          <a href="#home">Beranda</a>
+        </li>
+        <li>
+          <a href="#about">Tentang</a>
+        </li>
+        <li>
+          <a href="#product">Produk</a>
+        </li>
+      </ul>
+
+      <a class="order" href="https://wa.link/ne9y51" target="_blank">
+        Pesan Sekarang
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const menu = document.querySelector<HTMLElement>("#menu");
+
+  function setOpen(isOpen: boolean) {
+    toggle?.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  nav {
+    position: relative;
+    width: min(90%, 72rem);
+    margin-top: 15px;
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* One glass style, used by the navbar background and the mobile dropdown */
+  nav::before,
+  .menu {
+    background: rgb(255 255 255 / 0.4);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+  }
+
+  /* The navbar's own glass layer, placed behind its content */
+  nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .icon-close {
+    display: none;
+  }
+
+  .toggle[aria-expanded="true"] .icon-menu {
+    display: none;
+  }
+
+  .toggle[aria-expanded="true"] .icon-close {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+
+  .toggle[aria-expanded="true"] + .menu {
+    display: flex;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul a {
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .order {
+    padding: 15px;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-white);
+    text-decoration: none;
+  }
+
+  @media (min-width: 30em) {
+    .brand span {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 64em) {
+    nav {
+      margin-top: 25px;
+      padding: 20px;
+    }
+
+    .toggle {
+      display: none;
+    }
+
+    .menu {
+      display: flex;
+      position: static;
+      width: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    ul {
+      flex-direction: row;
+      gap: 2rem;
+    }
+  }
+</style>
